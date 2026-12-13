@@ -17,6 +17,14 @@ final class Shortcuts
         return Native::request('shortcuts', 'set', compact('id', 'label'));
     }
 
+    public static function pin(string $id, string $label): NativeRequest
+    {
+        if (trim($id) === '' || trim($label) === '') {
+            throw new \InvalidArgumentException('Invalid pin arguments.');
+        }
+        return Native::request('shortcuts', 'pin', compact('id', 'label'));
+    }
+
     public static function remove(string $id): NativeRequest
     {
         if (trim($id) === '') {

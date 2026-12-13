@@ -10,6 +10,7 @@ use Surface\Shortcuts\Shortcuts;
 ```
 
 - `Shortcuts::set(string $id, string $label)`
+- `Shortcuts::pin(string $id, string $label)` requests a home screen icon from a user action. `true` means the launcher accepted the request, not that the user approved it. To remove a pinned icon use the launcher; `remove` and `ids` apply to dynamic shortcuts only.
 - `Shortcuts::remove(string $id)`
 - `Shortcuts::ids()`
 - `Shortcuts::take()`
