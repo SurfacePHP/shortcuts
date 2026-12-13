@@ -5,6 +5,10 @@
 <p align="center"><strong>Put frequent actions on the Android launcher.</strong></p>
 
 <p align="center">
+  <a href="https://packagist.org/packages/surfacephp/shortcuts"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/shortcuts?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
   <a href="src/Shortcuts.php">PHP API</a> ·
