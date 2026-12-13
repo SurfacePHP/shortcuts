@@ -1,16 +1,44 @@
-# surfacephp/shortcuts
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Shortcuts" width="100%"></a>
+</p>
 
-Dynamic launcher shortcuts. set adds or updates one shortcut. take returns the launch ID once or null; treat it as untrusted input. Check on startup and resume. Launcher limits and rate limits apply.
+<p align="center"><strong>Put frequent actions on the Android launcher.</strong></p>
 
-Android 13+ · MIT. Install from a private Composer repository and rebuild the app.
-Each call returns a `Surface\NativeRequest`; handle errors and cancellation.
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="src/Shortcuts.php">PHP API</a> ·
+  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
+
+## Installation
+
+```sh
+composer require surfacephp/shortcuts
+```
+
+Rebuild your Android app (API 33+).
+
+## Usage
+
+Add a shortcut, then use `take()` on startup or resume to read the selected ID:
 
 ```php
 use Surface\Shortcuts\Shortcuts;
+
+$shortcut = Shortcuts::set('compose', 'New message');
 ```
+
+<details>
+<summary>API notes and limitations</summary>
+
+Dynamic launcher shortcuts. set adds or updates one shortcut. take returns the launch ID once or null; treat it as untrusted input. Check on startup and resume. Launcher limits and rate limits apply.
 
 - `Shortcuts::set(string $id, string $label)`
 - `Shortcuts::pin(string $id, string $label)` requests a home screen icon from a user action. `true` means the launcher accepted the request, not that the user approved it. To remove a pinned icon use the launcher; `remove` and `ids` apply to dynamic shortcuts only.
 - `Shortcuts::remove(string $id)`
 - `Shortcuts::ids()`
 - `Shortcuts::take()`
+
+</details>
