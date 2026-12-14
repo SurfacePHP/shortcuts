@@ -25,6 +25,9 @@ composer require surfacephp/shortcuts
 
 Rebuild your Android app (API 33+).
 
+On iOS the development backend provides up to four dynamic Home Screen
+quick actions. `take()` consumes the launch or resume action. `pin()` returns false.
+
 ## Usage
 
 Add a shortcut, then use `take()` on startup or resume to read the selected ID:
