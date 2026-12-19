@@ -54,3 +54,8 @@ Dynamic launcher shortcuts. set adds or updates one shortcut. take returns the l
 ## Sponsors
 
 **Fully funded by [Layeron](https://layeron.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
+
+
+## Desktop support
+
+Packaged desktop apps: set creates an XDG launcher, Start Menu link or macOS .command under ~/Applications. Requires SDK feat/platform-bridges and unique SURFACE_APP_ID. IDs use up to 64 ASCII letters, digits, _ or -. take reads the process launch once. No taskbar pinning; pin returns false. Treat shortcut IDs as untrusted.
