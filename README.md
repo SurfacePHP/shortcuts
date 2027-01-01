@@ -19,6 +19,8 @@
 
 ## Installation
 
+With the offline SDK, run `surface plugin add shortcuts` in the project. With Composer:
+
 ```sh
 composer require surfacephp/shortcuts
 ```
@@ -27,6 +29,10 @@ Rebuild your Android app (API 33+).
 
 On iOS the development backend provides up to four dynamic Home Screen
 quick actions. `take()` consumes the launch or resume action. `pin()` returns false.
+`set()` returns `false` when all four slots are used by other IDs. Handle a
+rejection if the system fails to apply a change. The SDK's
+`tests/apple-callbacks.php --package shortcuts` exercises the scene delegate,
+replacement, removal and repeated consumption.
 
 ## Usage
 
@@ -58,4 +64,15 @@ Dynamic launcher shortcuts. set adds or updates one shortcut. take returns the l
 
 ## Desktop support
 
-Packaged desktop apps: set creates an XDG launcher, Start Menu link or macOS .command under ~/Applications. Requires SDK feat/platform-bridges and unique SURFACE_APP_ID. IDs use up to 64 ASCII letters, digits, _ or -. take reads the process launch once. No taskbar pinning; pin returns false. Treat shortcut IDs as untrusted.
+Packaged desktop apps: `set()` creates an XDG launcher, Windows Start Menu
+link or macOS `.command` under `~/Applications`. Use a unique `SURFACE_APP_ID`.
+IDs use up to 64 ASCII letters, digits, `_` or `-`. `take()` reads the
+process launch once. Desktop `pin()` returns `false`.
+
+## Migration to 1.0.0
+
+Keep IDs stable and recreate desktop launchers after moving an application.
+Blank identifiers or labels fail in PHP. Handle missing launcher support,
+OS limits and rejected requests before showing a success message. The SDK's
+`tests/android-actions.php` updates an existing shortcut, cancels and accepts
+pin requests, launches the icon and checks one-time ID consumption.
